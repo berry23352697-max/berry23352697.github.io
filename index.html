@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一個輕鬆有趣的校園戀愛互動故事，透過你的選擇決定故事走向與結局！">
+  <title>櫻花樹下的邂逅 — 校園戀愛互動故事</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 背景 Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- 主容器 -->
+  <div id="app">
+
+    <!-- 首頁 -->
+    <section id="title-screen" class="screen active">
+      <div class="card title-card">
+        <canvas id="title-art" width="320" height="180"></canvas>
+        <h1 class="game-title">櫻花樹下的邂逅</h1>
+        <p class="subtitle">— 校園戀愛互動故事 —</p>
+        <p class="intro-text">
+          開學的第一天，你踏進了這所充滿傳說的學校。<br>
+          據說，在校園後山的那棵老櫻花樹下告白，<br>
+          就一定會成功……<br><br>
+          你的選擇，將決定這個春天的故事。
+        </p>
+        <button id="start-btn" class="btn btn-primary" onclick="startGame()">
+          ✿ 開始故事 ✿
+        </button>
+      </div>
+    </section>
+
+    <!-- 故事畫面 -->
+    <section id="story-screen" class="screen">
+      <div class="card story-card">
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <canvas id="scene-art" width="320" height="160"></canvas>
+        <div id="story-text" class="story-text"></div>
+        <div id="choices" class="choices-container"></div>
+      </div>
+    </section>
+
+    <!-- 結局畫面 -->
+    <section id="ending-screen" class="screen">
+      <div class="card ending-card">
+        <canvas id="ending-art" width="320" height="180"></canvas>
+        <h2 id="ending-title" class="ending-title"></h2>
+        <p id="ending-text" class="ending-text"></p>
+        <div class="ending-badge" id="ending-badge"></div>
+        <button class="btn btn-primary" onclick="restartGame()">
+          ✿ 重新開始故事 ✿
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

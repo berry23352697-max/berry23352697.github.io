@@ -1,0 +1,201 @@
+/* ===== 基底 Reset & 全域 ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg-start:#f8e8f0;
+  --bg-end:#e0d0f8;
+  --card-bg:rgba(255,255,255,.88);
+  --card-shadow:0 8px 32px rgba(180,120,160,.18);
+  --primary:#d4789c;
+  --primary-hover:#c05a82;
+  --text:#3d2b40;
+  --text-light:#7a5e7e;
+  --accent:#a87cc4;
+  --ending-gold:#f0c060;
+  --radius:18px;
+  --font:"Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+
+html{font-size:16px;scroll-behavior:smooth}
+
+body{
+  font-family:var(--font);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  background:linear-gradient(135deg,var(--bg-start),var(--bg-end));
+}
+
+/* ===== 背景 Canvas ===== */
+#bg-canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+
+/* ===== 主容器 ===== */
+#app{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:24px 16px;
+}
+
+/* ===== 畫面切換 ===== */
+.screen{
+  display:none;width:100%;max-width:480px;
+  animation:fadeSlideIn .5s ease both;
+}
+.screen.active{display:flex;justify-content:center}
+
+@keyframes fadeSlideIn{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== 卡片 ===== */
+.card{
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  box-shadow:var(--card-shadow);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  padding:28px 24px;
+  width:100%;
+  text-align:center;
+}
+
+/* ===== Canvas 繪圖區 ===== */
+#title-art,#scene-art,#ending-art{
+  display:block;
+  width:100%;
+  max-width:320px;
+  margin:0 auto 18px;
+  border-radius:12px;
+}
+
+/* ===== 首頁 ===== */
+.game-title{
+  font-size:1.75rem;
+  font-weight:800;
+  color:var(--primary);
+  letter-spacing:.06em;
+  margin-bottom:4px;
+}
+.subtitle{
+  font-size:.95rem;
+  color:var(--accent);
+  margin-bottom:18px;
+}
+.intro-text{
+  font-size:.9rem;
+  line-height:1.75;
+  color:var(--text-light);
+  margin-bottom:24px;
+}
+
+/* ===== 按鈕 ===== */
+.btn{
+  display:inline-block;
+  border:none;cursor:pointer;
+  font-family:var(--font);
+  font-size:1rem;
+  border-radius:28px;
+  padding:12px 32px;
+  transition:all .25s ease;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+  box-shadow:0 4px 14px rgba(180,100,150,.3);
+}
+.btn-primary:hover,.btn-primary:focus{
+  background:linear-gradient(135deg,var(--primary-hover),#9060b0);
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(180,100,150,.4);
+}
+.btn-primary:active{transform:translateY(0)}
+
+/* ===== 故事進度條 ===== */
+.progress-bar-container{
+  width:100%;height:6px;
+  background:rgba(0,0,0,.06);
+  border-radius:3px;
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.progress-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  border-radius:3px;
+  transition:width .5s ease;
+}
+
+/* ===== 故事文字區 ===== */
+.story-text{
+  font-size:.95rem;
+  line-height:1.85;
+  color:var(--text);
+  text-align:left;
+  margin-bottom:24px;
+  min-height:100px;
+  animation:textFadeIn .4s ease both;
+}
+@keyframes textFadeIn{
+  from{opacity:0}to{opacity:1}
+}
+
+/* ===== 選項區 ===== */
+.choices-container{
+  display:flex;flex-direction:column;gap:10px;
+}
+.choice-btn{
+  display:block;width:100%;
+  background:rgba(212,120,156,.08);
+  border:1.5px solid rgba(212,120,156,.35);
+  border-radius:14px;
+  padding:14px 18px;
+  font-family:var(--font);
+  font-size:.92rem;
+  color:var(--text);
+  cursor:pointer;
+  text-align:left;
+  transition:all .2s ease;
+}
+.choice-btn:hover{
+  background:rgba(212,120,156,.18);
+  border-color:var(--primary);
+  transform:translateX(4px);
+  box-shadow:0 2px 12px rgba(180,100,150,.15);
+}
+.choice-btn:active{transform:translateX(2px)}
+
+/* ===== 結局畫面 ===== */
+.ending-title{
+  font-size:1.45rem;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:12px;
+}
+.ending-text{
+  font-size:.92rem;
+  line-height:1.8;
+  color:var(--text-light);
+  margin-bottom:20px;
+}
+.ending-badge{
+  display:inline-block;
+  padding:6px 18px;
+  border-radius:20px;
+  font-size:.82rem;
+  font-weight:600;
+  margin-bottom:22px;
+  background:linear-gradient(135deg,var(--ending-gold),#f8d888);
+  color:#6a4e00;
+  box-shadow:0 2px 8px rgba(200,160,60,.25);
+}
+
+/* ===== 響應式 ===== */
+@media(max-width:520px){
+  .card{padding:22px 16px}
+  .game-title{font-size:1.5rem}
+  .story-text{font-size:.9rem}
+}
